@@ -4,14 +4,14 @@ plugins {
 
 android {
     namespace = "com.xtremovibe.music"
-    compileSdk = 36
-    buildToolsVersion = "36.1.0"
+    compileSdk = 37
+    buildToolsVersion = "37.0.0"
 
     defaultConfig {
         applicationId = "com.xtremovibe.music"
-        minSdk = 36
-        targetSdk = 36
-        versionCode = 1
+        minSdk = 37
+        targetSdk = 37
+        versionCode = 2
         versionName = "1.0"
     }
 
