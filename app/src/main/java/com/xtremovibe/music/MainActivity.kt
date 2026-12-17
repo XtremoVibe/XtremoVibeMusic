@@ -44,6 +44,8 @@ class MainActivity : AppCompatActivity() {
         private const val MENU_YOUTUBE = 3
         private const val MENU_BROWSER = 4
         private const val MENU_ABOUT = 5
+        private const val MENU_REPORT = 6
+        const val REPORT_EMAIL = "medianextgen1@gmail.com"
         private const val NOTIFICATION_PERMISSION_REQUEST = 100
     }
 
@@ -157,6 +159,7 @@ class MainActivity : AppCompatActivity() {
         menu.add(Menu.NONE, MENU_YOUTUBE, Menu.NONE, "Abrir en YouTube")
         menu.add(Menu.NONE, MENU_BROWSER, Menu.NONE, "Abrir en el navegador")
         menu.add(Menu.NONE, MENU_ABOUT, Menu.NONE, "Acerca de")
+        menu.add(Menu.NONE, MENU_REPORT, Menu.NONE, "Reportar problema")
         return true
     }
 
@@ -167,6 +170,7 @@ class MainActivity : AppCompatActivity() {
             MENU_YOUTUBE -> openExternal(YOUTUBE_PLAYLIST_URL)
             MENU_BROWSER -> openExternal(PAGE_URL)
             MENU_ABOUT -> showAbout()
+            MENU_REPORT -> reportProblem()
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -186,6 +190,22 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         } catch (e: Exception) {
             Toast.makeText(this, "No se pudo abrir el enlace", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun reportProblem() {
+        val intent = Intent(Intent.ACTION_SENDTO).apply {
+            data = Uri.parse("mailto:$REPORT_EMAIL")
+            putExtra(Intent.EXTRA_SUBJECT, "XtremoVibe Music — Reporte de problema")
+            putExtra(
+                Intent.EXTRA_TEXT,
+                "Versión: 1.0 (4)\nAndroid: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n\nDescribe el problema:\n"
+            )
+        }
+        try {
+            startActivity(Intent.createChooser(intent, "Reportar problema"))
+        } catch (e: Exception) {
+            Toast.makeText(this, "No se pudo abrir el correo", Toast.LENGTH_SHORT).show()
         }
     }
 

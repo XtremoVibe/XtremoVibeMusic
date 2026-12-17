@@ -17,8 +17,9 @@ import java.net.URL
  */
 object UpdateChecker {
 
-    // Set to the public version.json URL when stable hosting is ready.
-    const val UPDATE_JSON_URL = ""
+    // Public version.json hosted in the GitHub repo (raw.githubusercontent.com).
+    const val UPDATE_JSON_URL =
+        "https://raw.githubusercontent.com/XtremoVibe/XtremoVibeMusic/main/version.json"
 
     data class UpdateInfo(
         val versionCode: Int,

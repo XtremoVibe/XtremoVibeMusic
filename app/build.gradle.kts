@@ -11,7 +11,7 @@ android {
         applicationId = "com.xtremovibe.music"
         minSdk = 37
         targetSdk = 37
-        versionCode = 2
+        versionCode = 4
         versionName = "1.0"
     }
 
